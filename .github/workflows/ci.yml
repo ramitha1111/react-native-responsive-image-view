@@ -16,6 +16,7 @@ jobs:
   format:
     name: 🔤 Oxfmt
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v7
@@ -38,6 +39,7 @@ jobs:
   lint:
     name: 🐂 Oxlint
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v7
@@ -60,6 +62,7 @@ jobs:
   test:
     name: 🩺 Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v7
@@ -82,6 +85,7 @@ jobs:
   build:
     name: ⚒️ Build
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v7
@@ -104,6 +108,7 @@ jobs:
   release:
     name: 🚀 Release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [format, lint, test, build]
     if: github.ref == 'refs/heads/main'
     permissions:
